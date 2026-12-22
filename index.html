@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light" data-text="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ordinary Senses — Accessible Sensory Inventory &amp; OT Mapping Bridge (Demo)</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES
+       Zero external dependencies — system UI typography for instant offline
+       loading on Android care handsets and desktop/tablet browsers.
+       ========================================================================== */
+    :root {
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #F7F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-jargon: #F8FAFC;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --accent-primary: #0F766E;
+      --accent-primary-hover: #115E59;
+      --accent-primary-soft: #CCFBF1;
+      --accent-primary-text: #FFFFFF;
+
+      /* Status & Clinical Flag Tokens */
+      --green-bg: #ECFDF5;
+      --green-fg: #047857;
+      --green-border: #A7F3D0;
+
+      --amber-bg: #FFFBEB;
+      --amber-fg: #B45309;
+      --amber-border: #FDE68A;
+
+      --purple-bg: #F3E8FF;
+      --purple-fg: #6B21A8;
+      --purple-border: #D8B4FE;
+
+      --blue-bg: #EFF6FF;
+      --blue-fg: #1D4ED8;
+      --blue-border: #BFDBFE;
+
+      --red-bg: #FEF2F2;
+      --red-fg: #B91C1C;
+      --red-border: #FECACA;
+
+      --focus-ring: #0F766E;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+
+      --base-font-size: 16px;
+    }
+
+    /* Dark Mode */
+    [data-theme="dark"] {
+      --bg-page: #0F172A;
+      --bg-surface: #1E293B;
+      --bg-subtle: #283548;
+      --bg-jargon: #162032;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-color: #334155;
+      --border-strong: #475569;
+
+      --accent-primary: #14B8A6;
+      --accent-primary-hover: #2DD4BF;
+      --accent-primary-soft: #134E4A;
+      --accent-primary-text: #042F2E;
+
+      --green-bg: #064E3B;
+      --green-fg: #A7F3D0;
+      --green-border: #059669;
+
+      --amber-bg: #451A03;
+      --amber-fg: #FDE68A;
+      --amber-border: #D97706;
+
+      --purple-bg: #3B0764;
+      --purple-fg: #E9D5FF;
+      --purple-border: #9333EA;
+
+      --blue-bg: #172554;
+      --blue-fg: #BFDBFE;
+      --blue-border: #2563EB;
+
+      --red-bg: #450A0A;
+      --red-fg: #FCA5A5;
+      --red-border: #DC2626;
+
+      --focus-ring: #2DD4BF;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    /* High-Contrast Mode (Pure Black #000, Pure White #FFF, Vivid Yellow #FFD600) */
+    [data-theme="high-contrast"] {
+      --bg-page: #000000;
+      --bg-surface: #000000;
+      --bg-subtle: #141414;
+      --bg-jargon: #141414;
+      --text-primary: #FFFFFF;
+      --text-secondary: #FFFFFF;
+      --text-muted: #E5E5E5;
+      --border-color: #FFFFFF;
+      --border-strong: #FFD600;
+
+      --accent-primary: #FFD600;
+      --accent-primary-hover: #FFE44D;
+      --accent-primary-soft: #262626;
+      --accent-primary-text: #000000;
+
+      --green-bg: #000000;
+      --green-fg: #86EFAC;
+      --green-border: #86EFAC;
+
+      --amber-bg: #000000;
+      --amber-fg: #FFD600;
+      --amber-border: #FFD600;
+
+      --purple-bg: #000000;
+      --purple-fg: #E9D5FF;
+      --purple-border: #E9D5FF;
+
+      --blue-bg: #000000;
+      --blue-fg: #93C5FD;
+      --blue-border: #93C5FD;
+
+      --red-bg: #000000;
+      --red-fg: #FCA5A5;
+      --red-border: #FCA5A5;
+
+      --focus-ring: #FFD600;
+      --shadow-sm: none;
+      --shadow-md: none;
+    }
+
+    [data-text="large"] {
+      --base-font-size: 19px;
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & ACCESSIBILITY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ==========================================================================
+       3. LAYOUT SHELL, ACCESSIBILITY TOOLBAR & 4-TAB NAVIGATION
+       ========================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+    }
+
+    .top-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg-surface);
+      border-bottom: 1.5px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .util-btn:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .demo-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .demo-toggle-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-primary);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* 4-Tab Primary Nav */
+    .main-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px 8px;
+      background-color: var(--bg-surface);
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 52px;
+      padding: 6px 4px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .nav-tab.active {
+      background-color: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    [data-theme="high-contrast"] .nav-tab.active {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+    }
+
+    .nav-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      margin-left: 3px;
+    }
+
+    /* ==========================================================================
+       4. VIEWS & SHARED COMPONENTS
+       ========================================================================== */
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 16px;
+      padding-bottom: 40px;
+      gap: 16px;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="high-contrast"] .card {
+      border-width: 2px;
+    }
+
+    .gdpr-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: var(--blue-bg);
+      border: 1.5px solid var(--blue-border);
+      color: var(--blue-fg);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .governance-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      color: var(--amber-fg);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      background-color: var(--bg-surface);
+      color: var(--red-fg);
+      border-color: var(--red-border);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--red-bg);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-row > .btn {
+      flex: 1 1 150px;
+    }
+
+    /* Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-primary);
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .textarea-input {
+      min-height: 74px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    /* Badges & Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .pill-mono {
+      font-family: var(--font-mono);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .pill-green { background-color: var(--green-bg); color: var(--green-fg); border-color: var(--green-border); }
+    .pill-amber { background-color: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-border); }
+    .pill-purple { background-color: var(--purple-bg); color: var(--purple-fg); border-color: var(--purple-border); }
+    .pill-blue { background-color: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-border); }
+    .pill-red { background-color: var(--red-bg); color: var(--red-fg); border-color: var(--red-border); }
+    .pill-neutral { background-color: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-color); }
+
+    /* ==========================================================================
+       5. OVERVIEW / HOME — 6 SENSE GROUP CARDS
+       ========================================================================== */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .groups-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .group-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .group-card:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .group-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .group-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent-primary);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    /* ==========================================================================
+       6. STAFF CAPTURE — CARD-BY-CARD UI
+       ========================================================================== */
+    .section-pills-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sec-pill-btn {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sec-pill-btn.active {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+      border-color: var(--accent-primary);
+    }
+
+    .jargon-box {
+      display: none;
+      background-color: var(--bg-jargon);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .jargon-box.visible {
+      display: block;
+    }
+
+    .jargon-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .jargon-text {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .question-text {
+      margin: 0 0 12px 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text-primary);
+    }
+
+    .read-aloud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .read-aloud-btn.speaking {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+      border-color: var(--accent-primary);
+    }
+
+    .accordion-btn {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 12px 14px;
+      margin-top: 6px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+    }
+
+    .accordion-panel.open {
+      display: block;
+    }
+
+    .examples-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .examples-list li {
+      margin-bottom: 6px;
+    }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .rating-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .rating-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rating-btn:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .rating-btn.selected {
+      border-color: var(--accent-primary);
+      background-color: var(--accent-primary-soft);
+    }
+
+    .rating-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rating-btn.selected .rating-check {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      min-height: 42px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn.selected {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+      border-color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       7. OT SUGGESTED MAPPING WORKBENCH (MOCK SPP-AD)
+       ========================================================================== */
+    .profile-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pattern-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pattern-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.86rem;
+    }
+
+    .pattern-bar-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .pattern-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .band-typical { background-color: #10B981; }
+    .band-mild { background-color: #3B82F6; }
+    .band-elevated { background-color: #F59E0B; }
+    .band-marked { background-color: #EF4444; }
+    .band-none { background-color: var(--border-strong); }
+
+    .eight-sense-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 460px) {
+      .eight-sense-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sense-heat-tile {
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      text-align: center;
+      background-color: var(--bg-subtle);
+    }
+
+    .sense-heat-name {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .sense-heat-val {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mapping-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-left: 5px solid var(--border-strong);
+    }
+
+    .mapping-card.status-confirmed {
+      border-left-color: var(--green-fg);
+    }
+
+    .mapping-card.status-review {
+      border-left-color: var(--amber-fg);
+    }
+
+    .mapping-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .staff-evidence-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    .dual-domain-box {
+      background-color: var(--purple-bg);
+      border: 1px solid var(--purple-border);
+      color: var(--purple-fg);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .clinician-controls {
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .override-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .override-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .override-btn.active {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+      border-color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       8. EXPORTS & HANDOVER
+       ========================================================================== */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background-color: var(--bg-subtle);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .sub-tab-btn {
+      min-height: 44px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sub-tab-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .export-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .export-panel.active {
+      display: flex;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-subtle);
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       9. MODAL & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #1E293B;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       10. PRINT STYLES
+       ========================================================================== */
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .top-chrome, .no-print, .sub-tabs { display: none !important; }
+      .app-shell { max-width: 100% !important; }
+      .view { display: none !important; }
+      #view-exports { display: flex !important; padding: 0 !important; }
+      .export-panel { display: flex !important; margin-bottom: 20px; }
+      #export-tab-data { display: none !important; }
+      .card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ====================================================================
+         TOP CHROME: ACCESSIBILITY TOOLBAR + 4-TAB NAVIGATION
+         ==================================================================== -->
+    <header class="top-chrome">
+      <div class="utility-bar" aria-label="Accessibility and demo controls">
+        <div class="utility-group">
+          <button type="button" id="btn-theme" class="util-btn" aria-label="Switch colour theme">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <span id="theme-label">Light</span>
+          </button>
+          <button type="button" id="btn-text-size" class="util-btn" aria-label="Toggle text size">
+            <strong>Aa</strong>
+            <span id="text-size-label">Normal</span>
+          </button>
+        </div>
+        <label class="demo-toggle-label" for="toggle-jargon">
+          <input type="checkbox" id="toggle-jargon">
+          <span>Demo Mode: Show Clinical Jargon</span>
+        </label>
+      </div>
+
+      <nav class="main-nav" aria-label="Main sections">
+        <button type="button" class="nav-tab active" data-nav="view-home" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="view-capture">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <span>Staff Capture</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="view-workbench">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>OT Mapping <span id="nav-review-badge" class="nav-badge" style="display:none;">0</span></span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="view-exports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Exports</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ====================================================================
+         VIEW 1: OVERVIEW / HOME
+         ==================================================================== -->
+    <main id="view-home" class="view active">
+      <div class="gdpr-banner" role="note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div>
+          <strong>UK GDPR &amp; Offline Privacy:</strong> Everything stays strictly on this device (<code>localStorage</code>). Enter <strong>initials or a Nourish Reference ID only</strong>—never enter full names, dates of birth, or NHS numbers.
+        </div>
+      </div>
+
+      <section class="card">
+        <h1 class="section-title" style="font-size:1.35rem;">Ordinary Senses — OT Mapping Bridge (Demo)</h1>
+        <p class="section-sub">
+          Frontline staff capture everyday sensory observations in plain, dignified language on their handset. The OT reviews suggested mappings onto the fictional <strong>SPP-AD [Mock]</strong> assessment—staying 100% in clinical control.
+        </p>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="input-client-ref">Client Reference ID (Initials / Nourish ID)</label>
+            <input type="text" id="input-client-ref" class="text-input" placeholder="e.g., J.M. or Nourish #4082" autocomplete="off">
+          </div>
+          <div>
+            <label class="field-label" for="select-staff-role">Your Role</label>
+            <select id="select-staff-role" class="select-input">
+              <option value="Support Worker">Support Worker</option>
+              <option value="Keyworker">Keyworker</option>
+              <option value="Family">Family</option>
+              <option value="OT">Occupational Therapist (OT)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="button" id="btn-load-demo" class="btn btn-primary">Load Sample Demo Data</button>
+          <button type="button" id="btn-reset-all" class="btn btn-danger">Reset All</button>
+        </div>
+      </section>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 class="section-title">6 Everyday Sense Groups (13 Items)</h2>
+        <span id="home-overall-progress" class="pill pill-blue">0 of 13 observed</span>
+      </div>
+
+      <div id="home-groups-grid" class="groups-grid"></div>
+    </main>
+
+    <!-- ====================================================================
+         VIEW 2: STAFF CAPTURE (CARD-BY-CARD ORDINARY LANGUAGE)
+         ==================================================================== -->
+    <section id="view-capture" class="view" aria-label="Staff sensory capture">
+      <div id="capture-section-pills" class="section-pills-scroll" role="navigation" aria-label="Sense groups"></div>
+
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <span id="cap-sense-pill" class="pill pill-blue">Sense</span>
+          <span id="cap-counter" class="pill pill-neutral">Item 1 of 13</span>
+        </div>
+
+        <!-- Demo Mode Clinical Jargon Comparison Box -->
+        <div id="cap-jargon-box" class="jargon-box" aria-live="polite">
+          <div class="jargon-label">Mock Clinical Wording (<span id="cap-jargon-code"></span>)</div>
+          <p id="cap-jargon-text" class="jargon-text"></p>
+        </div>
+
+        <h2 id="cap-question-text" class="question-text"></h2>
+
+        <button type="button" id="btn-read-aloud" class="read-aloud-btn" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="read-aloud-label">Read Aloud (en-GB)</span>
+        </button>
+
+        <!-- Expandable Shift Examples Accordion -->
+        <div>
+          <button type="button" id="btn-examples-toggle" class="accordion-btn" aria-expanded="false" aria-controls="cap-examples-panel">
+            <span>What does this look like on shift?</span>
+            <svg id="examples-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="cap-examples-panel" class="accordion-panel">
+            <ul id="cap-examples-list" class="examples-list"></ul>
+          </div>
+        </div>
+
+        <!-- 5-Point Frequency Rating + Not Observed -->
+        <div id="cap-rating-grid" class="rating-grid" role="radiogroup" aria-label="How often is this seen?"></div>
+
+        <!-- Shift Context Chips -->
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border-color);">
+          <label class="field-label">When does this happen? (tap any that fit)</label>
+          <div id="cap-context-chips" class="chip-group"></div>
+        </div>
+
+        <!-- Two Short Text Fields -->
+        <div class="form-grid" style="margin-top:16px;">
+          <div>
+            <label class="field-label" for="cap-note-example">Quick shift example (what actually happened?)</label>
+            <textarea id="cap-note-example" class="textarea-input" placeholder="e.g., Covered ears and left dining room when the blender ran"></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="cap-note-helped">What seemed to help?</label>
+            <textarea id="cap-note-helped" class="textarea-input" placeholder="e.g., Offering ear defenders and a quiet table near the window"></textarea>
+          </div>
+        </div>
+      </article>
+
+      <div class="btn-row">
+        <button type="button" id="btn-cap-prev" class="btn btn-secondary">&larr; Previous</button>
+        <button type="button" id="btn-cap-next" class="btn btn-primary">Next Item &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: OT SUGGESTED MAPPING WORKBENCH (MOCK SPP-AD)
+         ==================================================================== -->
+    <section id="view-workbench" class="view" aria-label="OT Suggested Mapping Workbench">
+      <div class="governance-banner" role="alert">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div>
+          <strong>FICTIONAL DEMO ASSESSMENT (SPP-AD Mock)</strong> — Suggested mappings are decision-support aids only. Clinician review, contextual check, and professional judgement are required before transferring scores to any official standardised tool.
+        </div>
+      </div>
+
+      <!-- Live Visual Mock Profile Dashboard -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 class="section-title">Live Mock Profile: SPP-AD [Mock]</h2>
+            <p class="section-sub">Updates instantly as you accept, override, or exclude items below.</p>
+          </div>
+          <span id="wb-confirmed-pill" class="pill pill-green">0 Confirmed</span>
+        </div>
+
+        <div id="wb-pattern-bars" class="profile-bars"></div>
+
+        <h3 style="margin:18px 0 4px 0;font-size:0.88rem;font-weight:800;color:var(--text-secondary);">8-Sense Heat Summary (Confirmed / Suggested Max Score)</h3>
+        <div id="wb-eight-sense-grid" class="eight-sense-grid"></div>
+      </div>
+
+      <!-- Filter Bar & Accept All Direct Matches -->
+      <div class="card filter-bar">
+        <div class="filter-pills" role="group" aria-label="Filter mapping cards">
+          <button type="button" class="btn btn-sm btn-primary" data-wb-filter="all">All (<span id="f-count-all">0</span>)</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-wb-filter="review">Needs OT Review (<span id="f-count-review">0</span>)</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-wb-filter="confirmed">Confirmed (<span id="f-count-confirmed">0</span>)</button>
+        </div>
+        <button type="button" id="btn-accept-direct" class="btn btn-sm btn-secondary">
+          ✓ Accept All Direct Matches
+        </button>
+      </div>
+
+      <!-- Item-by-Item Suggested Mapping Cards -->
+      <div id="wb-cards-container" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: EXPORTS & HANDOVER
+         ==================================================================== -->
+    <section id="view-exports" class="view" aria-label="Exports and Handover">
+      <div class="sub-tabs no-print" role="tablist">
+        <button type="button" role="tab" class="sub-tab-btn active" data-exp-tab="export-tab-ot" aria-selected="true">OT Transfer Sheet</button>
+        <button type="button" role="tab" class="sub-tab-btn" data-exp-tab="export-tab-nourish" aria-selected="false">Nourish Summary</button>
+        <button type="button" role="tab" class="sub-tab-btn" data-exp-tab="export-tab-data" aria-selected="false">Data &amp; Privacy</button>
+      </div>
+
+      <!-- Tab A: OT Transfer Sheet (Mock SPP-AD) -->
+      <div id="export-tab-ot" class="export-panel active" role="tabpanel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h2 class="section-title">OT Transfer Sheet — SPP-AD [Mock]</h2>
+              <p class="section-sub" id="exp-ot-meta"></p>
+            </div>
+            <div class="btn-row no-print" style="flex:0 0 auto;">
+              <button type="button" id="btn-copy-ot" class="btn btn-sm btn-primary">Copy OT Sheet</button>
+              <button type="button" id="btn-print-ot" class="btn btn-sm btn-secondary">Print / PDF</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code &amp; Sense</th>
+                  <th>Pattern</th>
+                  <th>Suggested</th>
+                  <th>OT Final</th>
+                  <th>Status</th>
+                  <th>Shift Quote &amp; OT Reasoning</th>
+                </tr>
+              </thead>
+              <tbody id="exp-ot-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab B: Ordinary Language Summary (Nourish Ready) -->
+      <div id="export-tab-nourish" class="export-panel" role="tabpanel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h2 class="section-title">Ordinary Language Summary (Nourish Ready)</h2>
+              <p class="section-sub" id="exp-nourish-meta"></p>
+            </div>
+            <div class="btn-row no-print" style="flex:0 0 auto;">
+              <button type="button" id="btn-copy-nourish" class="btn btn-sm btn-primary">Copy Nourish Note</button>
+              <button type="button" id="btn-print-nourish" class="btn btn-sm btn-secondary">Print / PDF</button>
+            </div>
+          </div>
+          <div id="exp-nourish-body" style="display:flex;flex-direction:column;gap:14px;"></div>
+        </div>
+      </div>
+
+      <!-- Tab C: Data & Privacy (JSON Export / Clear Device Data) -->
+      <div id="export-tab-data" class="export-panel" role="tabpanel">
+        <div class="card">
+          <h2 class="section-title">Local Data &amp; End-of-Shift Privacy</h2>
+          <p class="section-sub" style="margin-bottom:16px;">
+            This prototype runs 100% offline in your browser. No data is transmitted to any server. You can download a local JSON backup or wipe all data from this handset at the end of your shift.
+          </p>
+          <div class="btn-row">
+            <button type="button" id="btn-download-json" class="btn btn-primary">Download JSON Snapshot</button>
+            <button type="button" id="btn-wipe-data" class="btn btn-danger">Wipe All Device Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom Confirmation Modal (Zero native alert/confirm) -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h2 id="modal-title" class="section-title" style="margin-bottom:8px;">Reset all observations?</h2>
+      <p style="margin:0 0 18px 0;font-size:0.9rem;color:var(--text-secondary);">
+        This will permanently clear the Client Reference ID, all staff observations, and all OT mapping decisions from this device.
+      </p>
+      <div class="btn-row">
+        <button type="button" id="btn-modal-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="btn-modal-confirm" class="btn btn-danger">Yes, Wipe All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. DATA DEFINITIONS — 6 SENSE GROUPS & 13 ORIGINAL MOCK SPP-AD ITEMS
+         ======================================================================== */
+      const GROUPS = [
+        {
+          id: 'grp-body',
+          title: 'Body & Inside Feelings',
+          subtitle: 'Proprioception & Interoception',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><path d="M12 8v8"/><path d="M8 12h8"/><path d="M9 21l3-5 3 5"/></svg>'
+        },
+        {
+          id: 'grp-vestibular',
+          title: 'Balance & Movement',
+          subtitle: 'Vestibular',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>'
+        },
+        {
+          id: 'grp-touch',
+          title: 'Touch',
+          subtitle: 'Tactile',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>'
+        },
+        {
+          id: 'grp-taste-smell',
+          title: 'Taste & Smell',
+          subtitle: 'Gustatory & Olfactory',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>'
+        },
+        {
+          id: 'grp-sight',
+          title: 'Sight',
+          subtitle: 'Visual',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+        },
+        {
+          id: 'grp-sound',
+          title: 'Sound',
+          subtitle: 'Auditory',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+        }
+      ];
+
+      const ITEMS = [
+        {
+          code: 'SPP-PRO-01',
+          groupId: 'grp-body',
+          sense: 'Proprioception',
+          pattern: 'Seeking',
+          plain: 'Enjoys firm squeezes, heavy blankets, pushing heavy things, or tight hugs',
+          jargon: 'Seeks high-intensity proprioceptive input / deep pressure modulation',
+          examples: [
+            'Loves wrapping tightly in a heavy blanket or duvet after a busy outing.',
+            'Enjoys helping push loaded laundry trolleys or carrying shopping bags.',
+            'Leans heavily against staff or asks for firm, predictable squeezes to settle.'
+          ],
+          dualDomain: null
+        },
+        {
+          code: 'SPP-PRO-02',
+          groupId: 'grp-body',
+          sense: 'Proprioception',
+          pattern: 'Low Registration',
+          plain: 'Uses too much or too little force—like slamming doors, gripping cups hard, or bumping into furniture',
+          jargon: 'Impaired force gradation and proprioceptive body-scheme registration',
+          examples: [
+            'Closes doors harder than intended or crushes paper cups without meaning to.',
+            'Clips shoulders on familiar doorframes or bumps into chairs when turning.',
+            'Drops utensils easily or looks closely at their hands when doing up buttons.'
+          ],
+          dualDomain: null
+        },
+        {
+          code: 'SPP-INT-03',
+          groupId: 'grp-body',
+          sense: 'Interoception',
+          pattern: 'Low Registration',
+          isInteroception: true,
+          plain: 'Seems not to notice when they are hungry, thirsty, too hot/cold, in pain, or need the toilet until it becomes urgent',
+          jargon: 'Diminished interoceptive awareness of visceral and homeostatic states',
+          examples: [
+            'Goes all morning without asking for a drink, then becomes restless or irritable.',
+            'Keeps a thick jumper on in a warm room or doesn\'t flinch after a noticeable bump.',
+            'Rushes to the toilet at the very last second even when nearby.'
+          ],
+          dualDomain: null
+        },
+        {
+          code: 'SPP-VES-04',
+          groupId: 'grp-vestibular',
+          sense: 'Vestibular',
+          pattern: 'Avoiding',
+          plain: 'Stiffens up, grabs onto staff, or looks worried when tipped back (like hair washing), using a hoist, or walking on uneven ground',
+          jargon: 'Gravitational insecurity and vestibular-postural threat response',
+          examples: [
+            'Freezes or grips staff\'s arms tightly when leaning back for hair washing or in a recliner.',
+            'Looks anxious or resists when lifted in a hoist or stepping onto ramps/kerbs.',
+            'Hesitates on shiny floors, stairs, or grass that feels uneven underfoot.'
+          ],
+          dualDomain: {
+            secondaryCode: 'SPP-TAC-06',
+            label: 'Dual-Domain Overlap: Vestibular Avoiding + Touch / Personal Care (water spray or head touch)'
+          }
+        },
+        {
+          code: 'SPP-VES-05',
+          groupId: 'grp-vestibular',
+          sense: 'Vestibular',
+          pattern: 'Seeking',
+          plain: 'Rocks back and forth, spins, bounces on seats, or seems much calmer when moving around',
+          jargon: 'Active vestibular self-stimulation / high-threshold movement seeking',
+          examples: [
+            'Rocks rhythmically in an armchair while listening to music or watching TV.',
+            'Paces corridors or loves minibus rides, swings, and brisk walks.',
+            'Finds sitting still at a table tough, but chats and engages well while walking.'
+          ],
+          dualDomain: null
+        },
+        {
+          code: 'SPP-TAC-06',
+          groupId: 'grp-touch',
+          sense: 'Touch',
+          pattern: 'Avoiding',
+          plain: 'Pulls away, flinches, or gets upset with light/unexpected touch, clothing labels, water spray, or messy hands',
+          jargon: 'Tactile defensiveness and low-threshold cutaneous avoidance',
+          examples: [
+            'Flinches at a light tap on the shoulder, even if completely fine with a firm, expected touch.',
+            'Pulls at clothing labels, tight sock seams, or dislikes shower spray on their face.',
+            'Immediately wants to wipe hands if anything sticky, wet, or crumbly touches them.'
+          ],
+          dualDomain: {
+            secondaryCode: 'SPP-VES-04',
+            label: 'Dual-Domain Overlap: Tactile Avoiding + Transitions / Personal Care positioning'
+          }
+        },
+        {
+          code: 'SPP-TAC-07',
+          groupId: 'grp-touch',
+          sense: 'Touch',
+          pattern: 'Seeking',
+          plain: 'Likes touching different fabrics, rubbing surfaces, fidgeting with objects, or putting non-food items to their mouth',
+          jargon: 'Oral-tactile exploratory seeking and hypo-responsive cutaneous threshold',
+          examples: [
+            'Runs fingers along walls, railings, or soft blankets while walking or relaxing.',
+            'Keeps a favourite textured item or fidget in their hand throughout the shift.',
+            'Explores objects by touching them to lips or chewing on sleeves/chew-aids.'
+          ],
+          dualDomain: null
+        },
+        {
+          code: 'SPP-GUS-08',
+          groupId: 'grp-taste-smell',
+          sense: 'Taste',
+          pattern: 'Sensitivity',
+          plain: 'Strongly avoids certain food textures, temperatures, or mixed foods—or gags easily at mealtimes',
+          jargon: 'Oral-sensory hyper-reactivity and gustatory-textural selectivity',
+          examples: [
+            'Refuses meals where sauce or gravy touches dry food, or dislikes lumpy/wet textures.',
+            'Only accepts food at a very specific temperature (e.g., lukewarm rather than hot).',
+            'Gags or spits out unexpected textures like skins, pips, or chewy pieces.'
+          ],
+          dualDomain: {
+            secondaryCode: 'SPP-TAC-06',
+            label: 'Dual-Domain Overlap: Taste Sensitivity + Oral-Tactile Texture / Proprioception'
+          }
+        },
+        {
+          code: 'SPP-OLF-09',
+          groupId: 'grp-taste-smell',
+          sense: 'Smell',
+          pattern: 'Avoiding',
+          plain: 'Refuses to enter certain rooms (like kitchens, bathrooms, or dining areas) or covers their nose around everyday smells',
+          jargon: 'Olfactory hyper-sensitivity triggering environmental avoidance',
+          examples: [
+            'Covers their nose or walks away when cleaning sprays, bleach, or air fresheners are used.',
+            'Becomes unsettled by strong perfumes, deodorants, or certain cooking smells.',
+            'Avoids the dining room or bathroom right after it has been cleaned.'
+          ],
+          dualDomain: null
+        },
+        {
+          code: 'SPP-VIS-10',
+          groupId: 'grp-sight',
+          sense: 'Vision',
+          pattern: 'Sensitivity',
+          plain: 'Squints, looks away, shields eyes, or gets tense under bright strip lights, sunshine, or in busy cluttered rooms',
+          jargon: 'Visual sensory overload and photophobic low-threshold sensitivity',
+          examples: [
+            'Squints or pulls hood up under fluorescent strip lights or bright sunlight.',
+            'Prefers dimmed lamps and calm, uncluttered spaces over busy noticeboards.',
+            'Gets visibly tense or tired quickly in bright supermarkets or busy corridors.'
+          ],
+          dualDomain: null
+        },
+        {
+          code: 'SPP-VIS-11',
+          groupId: 'grp-sight',
+          sense: 'Vision',
+          pattern: 'Seeking',
+          plain: 'Watches spinning objects, flickering lights, moving shadows, or looks closely at patterns and edges',
+          jargon: 'Visual stimulatory seeking and high-threshold optic fixation',
+          examples: [
+            'Watches washing machines, ceiling fans, or spinning wheels intently.',
+            'Looks closely at light patterns through blinds or moving shadows on the floor.',
+            'Spots tiny visual details or lines along edges that others don\'t notice.'
+          ],
+          dualDomain: null
+        },
+        {
+          code: 'SPP-AUD-12',
+          groupId: 'grp-sound',
+          sense: 'Auditory',
+          pattern: 'Avoiding',
+          plain: 'Covers ears, leaves the room, or becomes distressed by sudden or loud sounds like hand dryers, alarms, blenders, or noisy dining rooms',
+          jargon: 'Auditory defensiveness and active escape from acoustic overload',
+          examples: [
+            'Covers ears or leaves the room when the blender, kettle, vacuum, or hand dryer starts.',
+            'Gets overwhelmed when multiple people talk at once in the dining room or lounge.',
+            'Startles strongly at sudden chimes, doorbells, or fire alarm tests.'
+          ],
+          dualDomain: null
+        },
+        {
+          code: 'SPP-AUD-13',
+          groupId: 'grp-sound',
+          sense: 'Auditory',
+          pattern: 'Low Registration',
+          plain: 'Does not seem to hear their name called or everyday background sounds, even when their hearing is fine',
+          jargon: 'Auditory hypo-registration and delayed orienting to acoustic cues',
+          examples: [
+            'Doesn\'t turn when their name is called from across the room until staff step into view.',
+            'Seems unaware of a ringing phone, knock at the door, or background TV.',
+            'Needs a gentle visual cue or extra processing time before responding to verbal prompts.'
+          ],
+          dualDomain: null
+        }
+      ];
+
+      const RATINGS = [
+        { val: 1, label: '1 — Never / Not seen' },
+        { val: 2, label: '2 — Rarely (once in a while)' },
+        { val: 3, label: '3 — Sometimes (a few times a week)' },
+        { val: 4, label: '4 — Often (most days)' },
+        { val: 5, label: '5 — Almost always (every day)' },
+        { val: 0, label: 'Not observed yet' }
+      ];
+
+      const CONTEXT_CHIPS = [
+        'Mealtimes',
+        'Personal care',
+        'Busy/noisy room',
+        'Transitions',
+        'Outdoors/travel',
+        'Tired / unwell',
+        'Unexpected change'
+      ];
+
+      const EIGHT_SENSES = [
+        'Proprioception', 'Interoception', 'Vestibular', 'Touch',
+        'Taste', 'Smell', 'Vision', 'Auditory'
+      ];
+
+      const STORAGE_KEY = 'ordinary_senses_bridge_v2';
+      const PREFS_KEY = 'ordinary_senses_bridge_prefs_v2';
+
+      /* ========================================================================
+         2. APPLICATION STATE
+         ======================================================================== */
+      let state = {
+        clientRef: '',
+        staffRole: 'Support Worker',
+        answers: {},  // { [code]: { score: number|null, contexts: [], example: '', helped: '' } }
+        otReview: {}  // { [code]: { status: 'pending'|'confirmed', finalScore: number|'NA'|null, note: '' } }
+      };
+
+      let prefs = {
+        theme: 'light',
+        textSize: 'normal',
+        demoJargon: false
+      };
+
+      let ui = {
+        activeView: 'view-home',
+        captureIndex: 0,
+        wbFilter: 'all',
+        exportTab: 'export-tab-ot'
+      };
+
+      let isSpeaking = false;
+
+      /* ========================================================================
+         3. STORAGE & UTILITIES
+         ======================================================================== */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed) {
+              state.clientRef = parsed.clientRef || '';
+              state.staffRole = parsed.staffRole || 'Support Worker';
+              state.answers = parsed.answers || {};
+              state.otReview = parsed.otReview || {};
+            }
+          }
+          const rawP = localStorage.getItem(PREFS_KEY);
+          if (rawP) {
+            const p = JSON.parse(rawP);
+            if (p) {
+              prefs.theme = p.theme || 'light';
+              prefs.textSize = p.textSize || 'normal';
+              prefs.demoJargon = Boolean(p.demoJargon);
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function savePrefs() {
+        try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function getAnswer(code) {
+        if (!state.answers[code]) {
+          state.answers[code] = { score: null, contexts: [], example: '', helped: '' };
+        }
+        return state.answers[code];
+      }
+
+      function getOtReview(code) {
+        if (!state.otReview[code]) {
+          state.otReview[code] = { status: 'pending', finalScore: null, note: '' };
+        }
+        return state.otReview[code];
+      }
+
+      /* ========================================================================
+         4. SPEECH SYNTHESIS (en-GB)
+         ======================================================================== */
+      function stopSpeech() {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        isSpeaking = false;
+        updateSpeechUI();
+      }
+
+      function updateSpeechUI() {
+        const btn = document.getElementById('btn-read-aloud');
+        const lbl = document.getElementById('read-aloud-label');
+        if (!btn || !lbl) return;
+        btn.classList.toggle('speaking', isSpeaking);
+        btn.setAttribute('aria-pressed', String(isSpeaking));
+        lbl.textContent = isSpeaking ? 'Stop Reading' : 'Read Aloud (en-GB)';
+      }
+
+      function toggleReadAloud(text) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Read Aloud is not supported in this browser.');
+          return;
+        }
+        if (isSpeaking) {
+          stopSpeech();
+          return;
+        }
+        stopSpeech();
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          const voices = window.speechSynthesis.getVoices();
+          const gb = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-gb'));
+          if (gb) u.voice = gb;
+          u.lang = 'en-GB';
+          u.rate = 0.96;
+          u.onend = () => { isSpeaking = false; updateSpeechUI(); };
+          u.onerror = () => { isSpeaking = false; updateSpeechUI(); };
+          isSpeaking = true;
+          updateSpeechUI();
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          isSpeaking = false;
+          updateSpeechUI();
+        }
+      }
+
+      /* ========================================================================
+         5. SMART CLINICAL FLAGS & SCORING LOGIC
+         ======================================================================== */
+      function evaluateItemFlags(item, ans) {
+        const flags = [];
+        const hasConfounder = (ans.contexts || []).some(c => c === 'Tired / unwell' || c === 'Unexpected change');
+        const needsExample = ans.score >= 4 && (!ans.example || !ans.example.trim());
+        const hasDual = Boolean(item.dualDomain);
+
+        if (hasConfounder) {
+          flags.push({ type: 'amber', text: 'Check Non-Sensory Factors' });
+        }
+        if (hasDual) {
+          flags.push({ type: 'purple', text: 'Dual-Domain Overlap' });
+        }
+        if (needsExample) {
+          flags.push({ type: 'amber', text: 'Needs Shift Example' });
+        }
+        if (flags.length === 0 && ans.score >= 1) {
+          flags.push({ type: 'green', text: 'Direct Match' });
+        }
+        return {
+          flags,
+          isDirectMatch: flags.length === 1 && flags[0].text === 'Direct Match'
+        };
+      }
+
+      function getEffectiveScore(code) {
+        const ans = state.answers[code];
+        const rev = state.otReview[code];
+        if (rev && rev.status === 'confirmed') {
+          return rev.finalScore === 'NA' ? null : rev.finalScore;
+        }
+        if (ans && ans.score >= 1) return ans.score;
+        return null;
+      }
+
+      function getMockBand(pct) {
+        if (pct === null) return { label: 'No data [Mock]', cls: 'band-none', pill: 'pill-neutral' };
+        if (pct < 45) return { label: 'Typical [Mock]', cls: 'band-typical', pill: 'pill-green' };
+        if (pct < 65) return { label: 'Watch / Mild [Mock]', cls: 'band-mild', pill: 'pill-blue' };
+        if (pct < 82) return { label: 'Elevated [Mock]', cls: 'band-elevated', pill: 'pill-amber' };
+        return { label: 'Markedly Elevated [Mock]', cls: 'band-marked', pill: 'pill-red' };
+      }
+
+      function updateNavBadge() {
+        const pendingCount = ITEMS.filter(it => {
+          const a = state.answers[it.code];
+          const r = state.otReview[it.code];
+          return a && a.score >= 1 && (!r || r.status !== 'confirmed');
+        }).length;
+        const badge = document.getElementById('nav-review-badge');
+        if (pendingCount > 0) {
+          badge.textContent = pendingCount;
+          badge.style.display = 'inline-block';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+
+      /* ========================================================================
+         6. RENDER: OVERVIEW / HOME
+         ======================================================================== */
+      function renderHome() {
+        document.getElementById('input-client-ref').value = state.clientRef;
+        document.getElementById('select-staff-role').value = state.staffRole;
+
+        const answeredTotal = ITEMS.filter(it => {
+          const a = state.answers[it.code];
+          return a && a.score !== null && a.score !== undefined;
+        }).length;
+        document.getElementById('home-overall-progress').textContent = `${answeredTotal} of ${ITEMS.length} observed`;
+
+        const grid = document.getElementById('home-groups-grid');
+        grid.innerHTML = '';
+
+        GROUPS.forEach(grp => {
+          const grpItems = ITEMS.filter(it => it.groupId === grp.id);
+          const done = grpItems.filter(it => {
+            const a = state.answers[it.code];
+            return a && a.score !== null && a.score !== undefined;
+          }).length;
+          const pct = Math.round((done / grpItems.length) * 100);
+
+          const card = document.createElement('div');
+          card.className = 'card group-card';
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.innerHTML = `
+            <div class="group-header">
+              <div class="group-icon" aria-hidden="true">${grp.icon}</div>
+              <div>
+                <h3 style="margin:0;font-size:1.02rem;font-weight:800;">${grp.title}</h3>
+                <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-secondary);">${grp.subtitle} &bull; ${grpItems.length} items</p>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">
+                <span>${done} of ${grpItems.length} answered</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+          const openGrp = () => {
+            const firstIdx = ITEMS.findIndex(it => it.groupId === grp.id);
+            ui.captureIndex = firstIdx >= 0 ? firstIdx : 0;
+            switchView('view-capture');
+          };
+          card.addEventListener('click', openGrp);
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGrp(); }
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      /* ========================================================================
+         7. RENDER: STAFF CAPTURE
+         ======================================================================== */
+      function renderCapture() {
+        stopSpeech();
+        const item = ITEMS[ui.captureIndex];
+        const ans = getAnswer(item.code);
+
+        // Section pills
+        const pillsWrap = document.getElementById('capture-section-pills');
+        pillsWrap.innerHTML = '';
+        GROUPS.forEach(grp => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sec-pill-btn' + (grp.id === item.groupId ? ' active' : '');
+          btn.textContent = grp.title;
+          btn.addEventListener('click', () => {
+            ui.captureIndex = ITEMS.findIndex(it => it.groupId === grp.id);
+            renderCapture();
+          });
+          pillsWrap.appendChild(btn);
+        });
+
+        document.getElementById('cap-sense-pill').textContent = `${item.sense} • ${item.pattern}`;
+        document.getElementById('cap-counter').textContent = `Item ${ui.captureIndex + 1} of ${ITEMS.length}`;
+
+        // Demo Mode Jargon box
+        document.getElementById('cap-jargon-code').textContent = item.code;
+        document.getElementById('cap-jargon-text').textContent = item.jargon;
+        document.getElementById('cap-jargon-box').classList.toggle('visible', prefs.demoJargon);
+
+        // Plain English question
+        document.getElementById('cap-question-text').textContent = item.plain;
+
+        // Examples accordion (reset closed on new card)
+        const accBtn = document.getElementById('btn-examples-toggle');
+        const accPanel = document.getElementById('cap-examples-panel');
+        accBtn.setAttribute('aria-expanded', 'false');
+        accPanel.classList.remove('open');
+        document.getElementById('examples-chevron').style.transform = 'rotate(0deg)';
+        document.getElementById('cap-examples-list').innerHTML = item.examples.map(ex => `<li>${ex}</li>`).join('');
+
+        // Rating buttons
+        const rGrid = document.getElementById('cap-rating-grid');
+        rGrid.innerHTML = '';
+        RATINGS.forEach(r => {
+          const isSel = ans.score === r.val;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rating-btn' + (isSel ? ' selected' : '');
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(isSel));
+          btn.innerHTML = `
+            <span style="font-weight:700;font-size:0.9rem;">${r.label}</span>
+            <span class="rating-check" aria-hidden="true">
+              ${isSel ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            ans.score = r.val;
+            // If staff changes score, mark OT review pending again so OT notices
+            const rev = getOtReview(item.code);
+            if (rev.status === 'confirmed' && rev.finalScore !== r.val) {
+              rev.status = 'pending';
+            }
+            saveState();
+            updateNavBadge();
+            renderCapture();
+          });
+          rGrid.appendChild(btn);
+        });
+
+        // Context chips
+        const cWrap = document.getElementById('cap-context-chips');
+        cWrap.innerHTML = '';
+        CONTEXT_CHIPS.forEach(c => {
+          const isSel = (ans.contexts || []).includes(c);
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip-btn' + (isSel ? ' selected' : '');
+          chip.setAttribute('aria-pressed', String(isSel));
+          chip.textContent = c;
+          chip.addEventListener('click', () => {
+            if (ans.contexts.includes(c)) {
+              ans.contexts = ans.contexts.filter(x => x !== c);
+            } else {
+              ans.contexts.push(c);
+            }
+            saveState();
+            chip.classList.toggle('selected');
+            chip.setAttribute('aria-pressed', String(ans.contexts.includes(c)));
+          });
+          cWrap.appendChild(chip);
+        });
+
+        // Text fields
+        const exInput = document.getElementById('cap-note-example');
+        const helpInput = document.getElementById('cap-note-helped');
+        exInput.value = ans.example || '';
+        helpInput.value = ans.helped || '';
+        exInput.oninput = () => { ans.example = exInput.value; saveState(); };
+        helpInput.oninput = () => { ans.helped = helpInput.value; saveState(); };
+
+        // Prev / Next buttons
+        const prevBtn = document.getElementById('btn-cap-prev');
+        const nextBtn = document.getElementById('btn-cap-next');
+        prevBtn.disabled = ui.captureIndex === 0;
+        prevBtn.style.opacity = ui.captureIndex === 0 ? '0.45' : '1';
+        nextBtn.textContent = ui.captureIndex === ITEMS.length - 1 ? 'Go to OT Mapping Workbench →' : 'Next Item →';
+      }
+
+      /* ========================================================================
+         8. RENDER: OT SUGGESTED MAPPING WORKBENCH (MOCK SPP-AD)
+         ======================================================================== */
+      function renderWorkbench() {
+        // 1. Live Pattern Profile Bars
+        const patternDefs = [
+          { key: 'Seeking', label: 'Seeking (High threshold / Active)', filter: it => it.pattern === 'Seeking' },
+          { key: 'Avoiding', label: 'Avoiding (Low threshold / Active)', filter: it => it.pattern === 'Avoiding' },
+          { key: 'Sensitivity', label: 'Sensitivity (Low threshold / Passive)', filter: it => it.pattern === 'Sensitivity' },
+          { key: 'Low Registration', label: 'Low Registration (High threshold / Passive)', filter: it => it.pattern === 'Low Registration' && !it.isInteroception },
+          { key: 'Interoception', label: 'Interoception / Internal Cues', filter: it => Boolean(it.isInteroception) }
+        ];
+
+        const barsWrap = document.getElementById('wb-pattern-bars');
+        barsWrap.innerHTML = '';
+
+        patternDefs.forEach(p => {
+          const pItems = ITEMS.filter(p.filter);
+          let sum = 0;
+          let count = 0;
+          pItems.forEach(it => {
+            const sc = getEffectiveScore(it.code);
+            if (sc !== null && sc >= 1) {
+              sum += sc;
+              count++;
+            }
+          });
+          const maxPossible = count * 5;
+          const pct = count > 0 ? Math.round((sum / maxPossible) * 100) : null;
+          const band = getMockBand(pct);
+
+          const row = document.createElement('div');
+          row.className = 'pattern-row';
+          row.innerHTML = `
+            <div class="pattern-top">
+              <strong>${p.label}</strong>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-family:var(--font-mono);font-size:0.82rem;font-weight:700;">${count > 0 ? `${sum}/${maxPossible} (${pct}%)` : '—'}</span>
+                <span class="pill ${band.pill}">${band.label}</span>
+              </div>
+            </div>
+            <div class="pattern-bar-track">
+              <div class="pattern-bar-fill ${band.cls}" style="width:${pct || 0}%;"></div>
+            </div>
+          `;
+          barsWrap.appendChild(row);
+        });
+
+        // 2. 8-Sense Heat Summary Grid
+        const heatGrid = document.getElementById('wb-eight-sense-grid');
+        heatGrid.innerHTML = '';
+        EIGHT_SENSES.forEach(sense => {
+          const sItems = ITEMS.filter(it => it.sense === sense);
+          let maxSc = 0;
+          sItems.forEach(it => {
+            const sc = getEffectiveScore(it.code);
+            if (sc !== null && sc > maxSc) maxSc = sc;
+          });
+          const tile = document.createElement('div');
+          tile.className = 'sense-heat-tile';
+          let colorStyle = '';
+          if (maxSc >= 4) colorStyle = 'border-color:var(--red-border);background-color:var(--red-bg);color:var(--red-fg);';
+          else if (maxSc === 3) colorStyle = 'border-color:var(--amber-border);background-color:var(--amber-bg);color:var(--amber-fg);';
+          else if (maxSc >= 1) colorStyle = 'border-color:var(--green-border);background-color:var(--green-bg);color:var(--green-fg);';
+          tile.setAttribute('style', colorStyle);
+          tile.innerHTML = `
+            <span class="sense-heat-name" style="color:inherit;">${sense}</span>
+            <span class="sense-heat-val">${maxSc > 0 ? `${maxSc}/5` : '—'}</span>
+          `;
+          heatGrid.appendChild(tile);
+        });
+
+        // 3. Filter Counts
+        const observedItems = ITEMS.filter(it => {
+          const a = state.answers[it.code];
+          return a && a.score >= 1;
+        });
+        const confirmedItems = observedItems.filter(it => getOtReview(it.code).status === 'confirmed');
+        const reviewItems = observedItems.filter(it => getOtReview(it.code).status !== 'confirmed');
+
+        document.getElementById('wb-confirmed-pill').textContent = `${confirmedItems.length} of ${observedItems.length} Confirmed`;
+        document.getElementById('f-count-all').textContent = observedItems.length;
+        document.getElementById('f-count-review').textContent = reviewItems.length;
+        document.getElementById('f-count-confirmed').textContent = confirmedItems.length;
+
+        // Update filter button active styles
+        document.querySelectorAll('[data-wb-filter]').forEach(btn => {
+          const isAct = btn.getAttribute('data-wb-filter') === ui.wbFilter;
+          btn.className = 'btn btn-sm ' + (isAct ? 'btn-primary' : 'btn-secondary');
+        });
+
+        // 4. Render Mapping Cards
+        const listWrap = document.getElementById('wb-cards-container');
+        listWrap.innerHTML = '';
+
+        let toShow = observedItems;
+        if (ui.wbFilter === 'review') toShow = reviewItems;
+        if (ui.wbFilter === 'confirmed') toShow = confirmedItems;
+
+        if (toShow.length === 0) {
+          listWrap.innerHTML = `
+            <div class="card">
+              <p style="margin:0;color:var(--text-secondary);">
+                ${observedItems.length === 0
+                  ? 'No staff observations recorded yet. Tap "Load Sample Demo Data" on the Overview tab to test the full OT Mapping Workbench.'
+                  : 'No items match this filter.'}
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        toShow.forEach(item => {
+          const ans = getAnswer(item.code);
+          const rev = getOtReview(item.code);
+          const { flags } = evaluateItemFlags(item, ans);
+          const isConfirmed = rev.status === 'confirmed';
+          const isOverridden = isConfirmed && rev.finalScore !== ans.score;
+
+          const card = document.createElement('article');
+          card.className = 'card mapping-card ' + (isConfirmed ? 'status-confirmed' : 'status-review');
+
+          const statusPill = isConfirmed
+            ? (isOverridden
+                ? `<span class="pill pill-blue">OT Overridden (was ${ans.score} &rarr; ${rev.finalScore})</span>`
+                : `<span class="pill pill-green">✓ OT Confirmed (${rev.finalScore}/5)</span>`)
+            : `<span class="pill pill-amber">Needs OT Review</span>`;
+
+          const flagHtml = flags.map(f => `<span class="pill pill-${f.type}">${f.text}</span>`).join('');
+
+          card.innerHTML = `
+            <div class="mapping-header">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="pill pill-mono">${item.code}</span>
+                <span class="pill pill-neutral">${item.sense} &bull; ${item.pattern}</span>
+              </div>
+              ${statusPill}
+            </div>
+
+            <div class="badge-row">${flagHtml}</div>
+
+            ${item.dualDomain ? `<div class="dual-domain-box">${item.dualDomain.label} (Cross-check: <strong>${item.dualDomain.secondaryCode}</strong>)</div>` : ''}
+
+            <div class="staff-evidence-box">
+              <div style="font-weight:700;margin-bottom:4px;">${item.plain}</div>
+              <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:6px;">
+                Staff Rating: <strong>${ans.score}/5</strong>
+                ${ans.contexts && ans.contexts.length ? ` &bull; Contexts: <strong>${ans.contexts.join(', ')}</strong>` : ''}
+              </div>
+              ${ans.example && ans.example.trim() ? `<div style="margin-top:4px;"><strong>Shift Quote:</strong> "${escapeHtml(ans.example.trim())}"</div>` : '<div style="margin-top:4px;color:var(--text-muted);font-style:italic;">No shift example entered.</div>'}
+              ${ans.helped && ans.helped.trim() ? `<div style="margin-top:4px;"><strong>What helped:</strong> ${escapeHtml(ans.helped.trim())}</div>` : ''}
+            </div>
+
+            <div class="clinician-controls">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <span style="font-size:0.86rem;font-weight:800;">App Suggested Score: <span class="pill pill-mono">${ans.score}/5</span></span>
+                <button type="button" class="btn btn-sm ${isConfirmed && !isOverridden ? 'btn-secondary' : 'btn-primary'}" data-accept="${item.code}">
+                  ${isConfirmed && !isOverridden ? '✓ Accepted' : 'Accept Suggestion'}
+                </button>
+              </div>
+
+              <div>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">Or Override Score (Clinician Judgement):</div>
+                <div class="override-group">
+                  ${[1, 2, 3, 4, 5, 'NA'].map(val => {
+                    const active = isConfirmed && rev.finalScore === val;
+                    return `<button type="button" class="override-btn ${active ? 'active' : ''}" data-override-code="${item.code}" data-override-val="${val}">${val === 'NA' ? 'Exclude / N/A' : val}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" style="font-size:0.78rem;" for="ot-note-${item.code}">OT Clinical Reasoning Note (optional)</label>
+                <input type="text" id="ot-note-${item.code}" class="text-input" style="min-height:42px;font-size:0.86rem;" placeholder="e.g., Confirmed sensory avoidance; rule out ear infection first" value="${escapeHtml(rev.note || '')}" data-ot-note="${item.code}">
+              </div>
+            </div>
+          `;
+
+          listWrap.appendChild(card);
+        });
+
+        // Wire up card buttons
+        listWrap.querySelectorAll('[data-accept]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const code = btn.getAttribute('data-accept');
+            const ans = getAnswer(code);
+            const rev = getOtReview(code);
+            rev.status = 'confirmed';
+            rev.finalScore = ans.score;
+            saveState();
+            updateNavBadge();
+            renderWorkbench();
+          });
+        });
+
+        listWrap.querySelectorAll('[data-override-code]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const code = btn.getAttribute('data-override-code');
+            const rawVal = btn.getAttribute('data-override-val');
+            const val = rawVal === 'NA' ? 'NA' : Number(rawVal);
+            const rev = getOtReview(code);
+            rev.status = 'confirmed';
+            rev.finalScore = val;
+            saveState();
+            updateNavBadge();
+            renderWorkbench();
+          });
+        });
+
+        listWrap.querySelectorAll('[data-ot-note]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const code = inp.getAttribute('data-ot-note');
+            const rev = getOtReview(code);
+            rev.note = inp.value;
+            saveState();
+          });
+        });
+      }
+
+      /* ========================================================================
+         9. RENDER: EXPORTS & HANDOVER
+         ======================================================================== */
+      function renderExports() {
+        const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const metaText = `Client Ref: ${state.clientRef || 'Not entered'} • Recorded by: ${state.staffRole} • Date: ${dateStr}`;
+        document.getElementById('exp-ot-meta').textContent = metaText;
+        document.getElementById('exp-nourish-meta').textContent = metaText;
+
+        // Tab A: OT Transfer Sheet Table
+        const tbody = document.getElementById('exp-ot-tbody');
+        tbody.innerHTML = '';
+        ITEMS.forEach(item => {
+          const ans = state.answers[item.code];
+          const rev = state.otReview[item.code];
+          const sug = ans && ans.score >= 1 ? `${ans.score}/5` : (ans && ans.score === 0 ? 'Not obs.' : '—');
+          const fin = rev && rev.status === 'confirmed' ? (rev.finalScore === 'NA' ? 'Excluded' : `${rev.finalScore}/5`) : 'Pending';
+          const statusTxt = rev && rev.status === 'confirmed'
+            ? (ans && rev.finalScore !== ans.score ? 'Overridden' : 'Confirmed')
+            : (ans && ans.score >= 1 ? 'Needs Review' : '—');
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${item.code}</strong><br><span style="color:var(--text-secondary);">${item.sense}</span></td>
+            <td>${item.pattern}</td>
+            <td>${sug}</td>
+            <td><strong>${fin}</strong></td>
+            <td>${statusTxt}</td>
+            <td>
+              ${ans && ans.example ? `<div><strong>Shift:</strong> "${escapeHtml(ans.example)}"</div>` : ''}
+              ${rev && rev.note ? `<div style="margin-top:4px;color:var(--accent-primary);"><strong>OT:</strong> ${escapeHtml(rev.note)}</div>` : ''}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        // Tab B: Ordinary Language Summary (Nourish Ready)
+        const nBody = document.getElementById('exp-nourish-body');
+        nBody.innerHTML = '';
+
+        const comfortList = [];
+        const toughList = [];
+        const tipsList = [];
+
+        ITEMS.forEach(item => {
+          const ans = state.answers[item.code];
+          if (!ans || ans.score < 3) return;
+          const quote = ans.example && ans.example.trim() ? ` — "${escapeHtml(ans.example.trim())}"` : '';
+          if (item.pattern === 'Seeking') {
+            comfortList.push(`<strong>${item.sense}:</strong> ${item.plain}${quote}`);
+          } else {
+            toughList.push(`<strong>${item.sense}:</strong> ${item.plain}${quote}`);
+          }
+          if (ans.helped && ans.helped.trim()) {
+            tipsList.push(`<strong>${item.sense}:</strong> ${escapeHtml(ans.helped.trim())}`);
+          }
+        });
+
+        if (!comfortList.length && !toughList.length && !tipsList.length) {
+          nBody.innerHTML = '<p style="margin:0;color:var(--text-secondary);">No frequent observations (score 3–5) recorded yet. Load Sample Demo Data or capture observations to generate a Nourish-ready note.</p>';
+        } else {
+          if (comfortList.length) nBody.appendChild(buildNourishSection('Things that feel comfortable / help', comfortList));
+          if (toughList.length) nBody.appendChild(buildNourishSection('Things that can feel tough or overwhelming', toughList));
+          if (tipsList.length) nBody.appendChild(buildNourishSection('Everyday tips for support staff', tipsList));
+        }
+      }
+
+      function buildNourishSection(title, items) {
+        const div = document.createElement('div');
+        div.style.padding = '12px';
+        div.style.borderRadius = 'var(--radius-sm)';
+        div.style.backgroundColor = 'var(--bg-page)';
+        div.style.border = '1px solid var(--border-color)';
+        div.innerHTML = `
+          <h3 style="margin:0 0 8px 0;font-size:0.95rem;font-weight:800;">${title}</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.88rem;">
+            ${items.map(x => `<li style="margin-bottom:6px;">${x}</li>`).join('')}
+          </ul>
+        `;
+        return div;
+      }
+
+      /* ========================================================================
+         10. CLIPBOARD & JSON EXPORT HELPERS
+         ======================================================================== */
+      function copyText(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (e) {
+          showToast('Copy failed — please use Print / PDF.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function buildOTTextExport() {
+        const lines = [
+          'ORDINARY SENSES — OT TRANSFER SHEET (FICTIONAL SPP-AD MOCK)',
+          `Client Ref: ${state.clientRef || 'Not entered'} | Role: ${state.staffRole} | Date: ${new Date().toLocaleDateString('en-GB')}`,
+          'NOTE: Decision-support mapping only. Clinician verification required.',
+          '------------------------------------------------------------'
+        ];
+        ITEMS.forEach(it => {
+          const a = state.answers[it.code];
+          const r = state.otReview[it.code];
+          if (!a || a.score === null) return;
+          const fin = r && r.status === 'confirmed' ? (r.finalScore === 'NA' ? 'Excluded' : `${r.finalScore}/5`) : 'Pending';
+          lines.push(`[${it.code}] ${it.sense} (${it.pattern}) | Suggested: ${a.score}/5 | OT Final: ${fin}`);
+          if (a.example) lines.push(`  Shift Quote: "${a.example}"`);
+          if (r && r.note) lines.push(`  OT Note: ${r.note}`);
+        });
+        return lines.join('\n');
+      }
+
+      function buildNourishTextExport() {
+        const lines = [
+          `ORDINARY LANGUAGE SENSORY SUMMARY (${new Date().toLocaleDateString('en-GB')})`,
+          `Client Ref: ${state.clientRef || 'Not entered'} | Recorded by: ${state.staffRole}`,
+          ''
+        ];
+        const comfort = [], tough = [], tips = [];
+        ITEMS.forEach(it => {
+          const a = state.answers[it.code];
+          if (!a || a.score < 3) return;
+          const q = a.example ? ` — "${a.example}"` : '';
+          if (it.pattern === 'Seeking') comfort.push(`- ${it.sense}: ${it.plain}${q}`);
+          else tough.push(`- ${it.sense}: ${it.plain}${q}`);
+          if (a.helped) tips.push(`- ${it.sense}: ${a.helped}`);
+        });
+        if (comfort.length) lines.push('Things that feel comfortable / help:', ...comfort, '');
+        if (tough.length) lines.push('Things that can feel tough or overwhelming:', ...tough, '');
+        if (tips.length) lines.push('Everyday tips for support staff:', ...tips, '');
+        return lines.join('\n');
+      }
+
+      /* ========================================================================
+         11. SAMPLE DEMO DATA LOADER ("J.M. (Demo)")
+         ======================================================================== */
+      function loadSampleDemo() {
+        state = {
+          clientRef: 'J.M. (Demo)',
+          staffRole: 'Support Worker',
+          answers: {
+            'SPP-PRO-01': {
+              score: 5,
+              contexts: ['Transitions', 'Outdoors/travel'],
+              example: 'Loves wrapping tightly in a heavy blanket after outings and happily pushes the laundry trolley.',
+              helped: 'Offering a weighted lap pad or carrying a rucksack on walks.'
+            },
+            'SPP-PRO-02': {
+              score: 3,
+              contexts: ['Transitions'],
+              example: 'Occasionally clips the hallway doorframe when walking quickly.',
+              helped: 'Keeping corridors clear and giving a moment to pause at doorways.'
+            },
+            'SPP-INT-03': {
+              score: 4,
+              contexts: ['Mealtimes', 'Tired / unwell'],
+              example: 'Rarely asks for a drink; gets restless around 11am until offered squash.',
+              helped: 'Visual drink reminders every 2 hours and keeping a favourite cup visible.'
+            },
+            'SPP-VES-04': {
+              score: 5,
+              contexts: ['Personal care'],
+              example: 'Stiffens up and grabs staff\'s arms tightly whenever leaned back for hair washing.',
+              helped: 'Using a handheld jug while upright instead of tilting head back.'
+            },
+            'SPP-VES-05': {
+              score: 4,
+              contexts: ['Busy/noisy room'],
+              example: 'Rocks gently in armchair when the lounge gets lively; much calmer after a 10-minute walk.',
+              helped: 'Short movement breaks before group activities.'
+            },
+            'SPP-TAC-06': {
+              score: 4,
+              contexts: ['Personal care', 'Unexpected change'],
+              example: 'Flinches at a light tap on the shoulder, though completely fine with a firm, expected touch.',
+              helped: 'Speaking from the front first and using firm, predictable touch.'
+            },
+            'SPP-TAC-07': {
+              score: 2,
+              contexts: [],
+              example: 'Likes feeling soft fleece blankets while watching TV.',
+              helped: ''
+            },
+            'SPP-GUS-08': {
+              score: 4,
+              contexts: ['Mealtimes'],
+              example: 'Refuses meals if gravy touches dry food; gagged on lumpy mashed potato.',
+              helped: 'Serving sauces in a separate little pot on the side.'
+            },
+            'SPP-OLF-09': {
+              score: 4,
+              contexts: ['Personal care'],
+              example: '', // Intentionally blank to demonstrate "Needs Shift Example" amber flag!
+              helped: 'Using unscented cleaning products.'
+            },
+            'SPP-VIS-10': {
+              score: 3,
+              contexts: ['Outdoors/travel'],
+              example: 'Squints under bright supermarket strip lights.',
+              helped: 'Wearing a peaked cap or tinted glasses.'
+            },
+            'SPP-VIS-11': {
+              score: 1,
+              contexts: [],
+              example: '',
+              helped: ''
+            },
+            'SPP-AUD-12': {
+              score: 5,
+              contexts: ['Mealtimes', 'Busy/noisy room'],
+              example: 'Covered ears and left the dining room when the blender ran during lunch.',
+              helped: 'Giving a 1-minute warning before appliances and offering ear defenders.'
+            },
+            'SPP-AUD-13': {
+              score: 2,
+              contexts: ['Busy/noisy room'],
+              example: 'Sometimes misses their name when the TV is on.',
+              helped: 'Stepping into view and pausing before speaking.'
+            }
+          },
+          otReview: {}
+        };
+        saveState();
+        updateNavBadge();
+        renderHome();
+        showToast('Sample Demo Data loaded for J.M. (Demo)!');
+      }
+
+      /* ========================================================================
+         12. NAVIGATION & INITIALIZATION
+         ======================================================================== */
+      function applyPrefs() {
+        document.documentElement.setAttribute('data-theme', prefs.theme);
+        document.documentElement.setAttribute('data-text', prefs.textSize);
+        const tNames = { light: 'Light', dark: 'Dark', 'high-contrast': 'High Contrast' };
+        document.getElementById('theme-label').textContent = tNames[prefs.theme] || 'Light';
+        document.getElementById('text-size-label').textContent = prefs.textSize === 'large' ? 'Large' : 'Normal';
+        document.getElementById('toggle-jargon').checked = prefs.demoJargon;
+        const jBox = document.getElementById('cap-jargon-box');
+        if (jBox) jBox.classList.toggle('visible', prefs.demoJargon);
+      }
+
+      function switchView(viewId) {
+        stopSpeech();
+        ui.activeView = viewId;
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(viewId).classList.add('active');
+
+        document.querySelectorAll('.nav-tab').forEach(t => {
+          const isAct = t.getAttribute('data-nav') === viewId;
+          t.classList.toggle('active', isAct);
+          t.setAttribute('aria-current', isAct ? 'page' : 'false');
+        });
+
+        if (viewId === 'view-home') renderHome();
+        if (viewId === 'view-capture') renderCapture();
+        if (viewId === 'view-workbench') renderWorkbench();
+        if (viewId === 'view-exports') renderExports();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function init() {
+        loadState();
+        applyPrefs();
+        updateNavBadge();
+        renderHome();
+
+        // Accessibility toolbar
+        document.getElementById('btn-theme').addEventListener('click', () => {
+          const order = ['light', 'dark', 'high-contrast'];
+          prefs.theme = order[(order.indexOf(prefs.theme) + 1) % order.length];
+          savePrefs();
+          applyPrefs();
+        });
+
+        document.getElementById('btn-text-size').addEventListener('click', () => {
+          prefs.textSize = prefs.textSize === 'normal' ? 'large' : 'normal';
+          savePrefs();
+          applyPrefs();
+        });
+
+        document.getElementById('toggle-jargon').addEventListener('change', e => {
+          prefs.demoJargon = e.target.checked;
+          savePrefs();
+          applyPrefs();
+        });
+
+        // Main 4-tab nav
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+          tab.addEventListener('click', () => switchView(tab.getAttribute('data-nav')));
+        });
+
+        // Home inputs & buttons
+        document.getElementById('input-client-ref').addEventListener('input', e => {
+          state.clientRef = e.target.value;
+          saveState();
+        });
+        document.getElementById('select-staff-role').addEventListener('change', e => {
+          state.staffRole = e.target.value;
+          saveState();
+        });
+
+        document.getElementById('btn-load-demo').addEventListener('click', loadSampleDemo);
+
+        // Reset modal
+        const modal = document.getElementById('confirm-modal');
+        const openResetModal = () => modal.classList.add('open');
+        document.getElementById('btn-reset-all').addEventListener('click', openResetModal);
+        document.getElementById('btn-wipe-data').addEventListener('click', openResetModal);
+        document.getElementById('btn-modal-cancel').addEventListener('click', () => modal.classList.remove('open'));
+        document.getElementById('btn-modal-confirm').addEventListener('click', () => {
+          state = { clientRef: '', staffRole: 'Support Worker', answers: {}, otReview: {} };
+          saveState();
+          updateNavBadge();
+          modal.classList.remove('open');
+          switchView('view-home');
+          showToast('All device data cleared.');
+        });
+
+        // Capture controls
+        document.getElementById('btn-read-aloud').addEventListener('click', () => {
+          toggleReadAloud(ITEMS[ui.captureIndex].plain);
+        });
+
+        document.getElementById('btn-examples-toggle').addEventListener('click', () => {
+          const btn = document.getElementById('btn-examples-toggle');
+          const panel = document.getElementById('cap-examples-panel');
+          const open = panel.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(open));
+          document.getElementById('examples-chevron').style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        document.getElementById('btn-cap-prev').addEventListener('click', () => {
+          if (ui.captureIndex > 0) {
+            ui.captureIndex--;
+            renderCapture();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }
+        });
+
+        document.getElementById('btn-cap-next').addEventListener('click', () => {
+          if (ui.captureIndex < ITEMS.length - 1) {
+            ui.captureIndex++;
+            renderCapture();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          } else {
+            switchView('view-workbench');
+          }
+        });
+
+        // Workbench filters & Accept All Direct Matches
+        document.querySelectorAll('[data-wb-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.wbFilter = btn.getAttribute('data-wb-filter');
+            renderWorkbench();
+          });
+        });
+
+        document.getElementById('btn-accept-direct').addEventListener('click', () => {
+          let accepted = 0;
+          ITEMS.forEach(it => {
+            const ans = state.answers[it.code];
+            if (!ans || ans.score < 1) return;
+            const rev = getOtReview(it.code);
+            if (rev.status === 'confirmed') return;
+            const { isDirectMatch } = evaluateItemFlags(it, ans);
+            if (isDirectMatch) {
+              rev.status = 'confirmed';
+              rev.finalScore = ans.score;
+              accepted++;
+            }
+          });
+          saveState();
+          updateNavBadge();
+          renderWorkbench();
+          showToast(accepted > 0 ? `Accepted ${accepted} Direct Match item(s). Flagged items left for OT review.` : 'No unconfirmed Direct Matches remaining.');
+        });
+
+        // Export sub-tabs
+        document.querySelectorAll('[data-exp-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-exp-tab');
+            ui.exportTab = target;
+            document.querySelectorAll('[data-exp-tab]').forEach(b => {
+              const act = b.getAttribute('data-exp-tab') === target;
+              b.classList.toggle('active', act);
+              b.setAttribute('aria-selected', String(act));
+            });
+            document.querySelectorAll('.export-panel').forEach(p => {
+              p.classList.toggle('active', p.id === target);
+            });
+          });
+        });
+
+        // Export actions
+        document.getElementById('btn-copy-ot').addEventListener('click', () => {
+          copyText(buildOTTextExport(), 'OT Transfer Sheet copied to clipboard!');
+        });
+        document.getElementById('btn-copy-nourish').addEventListener('click', () => {
+          copyText(buildNourishTextExport(), 'Nourish Note copied to clipboard!');
+        });
+        document.getElementById('btn-print-ot').addEventListener('click', () => window.print());
+        document.getElementById('btn-print-nourish').addEventListener('click', () => window.print());
+
+        document.getElementById('btn-download-json').addEventListener('click', () => {
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            assessment: 'SPP-AD [MOCK]',
+            ...state
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `ordinary-senses-${(state.clientRef || 'demo').replace(/[^a-z0-9]/gi, '_')}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('JSON snapshot downloaded.');
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
